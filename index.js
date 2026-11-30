@@ -12,6 +12,7 @@ const tickets_id = document.getElementById("tickets-id")
 const message = document.getElementById("message")
 const go_button = document.getElementById("go-button")
 const showHint = document.getElementById("showHint")
+const showHint2 = document.getElementById("showHint2")
 const category2_id = document.getElementById("category2-id")
 
 function renderTickets() {
@@ -51,7 +52,19 @@ function renderTickets() {
             renderTickets()
         });
         if (showHint.checked) {
+            showHint2.checked = false;
             if (x.done === false) {
+                if (category2_id.value === "Все") {
+                    tickets_id.append(li)
+                }
+                else if (category2_id.value == x.category) {
+                    tickets_id.append(li)
+                } 
+            }
+        }
+        else if (showHint2.checked) {
+            showHint.checked = false;
+            if (x.done === true) {
                 if (category2_id.value === "Все") {
                     tickets_id.append(li)
                 }
@@ -98,6 +111,9 @@ add_button.addEventListener('click', () => {
 });
 
 showHint.addEventListener('change', () => {
+    renderTickets()
+});
+showHint2.addEventListener('change', () => {
     renderTickets()
 });
 category2_id.addEventListener('change', () => {
